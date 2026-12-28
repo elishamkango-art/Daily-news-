@@ -1,0 +1,13 @@
+# Supabase CLI configuration (only needed if you use the CLI to deploy functions).
+# Create/link your project with:  npx supabase link --project-ref <your-project-ref>
+
+project_id = "daily-news-malawi"
+
+# Both functions do their OWN authentication, so the platform JWT check is turned off:
+#  - push-subscribe is called by browsers and validates the request body itself.
+#  - send-push is called by the scraper and requires the x-trigger-secret header.
+[functions.push-subscribe]
+verify_jwt = false
+
+[functions.send-push]
+verify_jwt = false

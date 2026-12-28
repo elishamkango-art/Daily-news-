@@ -1,0 +1,31 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Tools and local development
+*.log
+.vercel/
+supabase/.temp/
+supabase/.branches/
+deno.lock
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
