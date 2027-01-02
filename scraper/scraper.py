@@ -185,8 +185,12 @@ def truncate(text: str, limit: int) -> str:
     return (cut or text[:limit]) + "…"
 
 
+# Malawi24 feeds start every summary with a promo sentence (sometimes with stray markup).
+_SOURCE_PROMO_RE = re.compile(r"^This article was originally published on .{0,200}?news platform\.\s*", re.I)
+
+
 def make_description(raw: Any, title: str, limit: int) -> str | None:
-    text = clean_text(raw)
+    text = _SOURCE_PROMO_RE.sub("", clean_text(raw))
     text = _BOILERPLATE_RE.sub("", text).strip()
     if not text or text.lower() == title.lower():
         return None
