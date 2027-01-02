@@ -1,0 +1,40 @@
+name: Daily News Collection
+
+on:
+  schedule:
+    - cron: "0 4 * * *" # 04:00 UTC = 06:00 Malawi
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to do
+        type: choice
+        options: [collect, check-feeds]
+        default: collect
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scraper/requirements.txt
+      - name: Check feeds
+        if: inputs.mode == 'check-feeds'
+        run: python -m scraper.verify_sources
+      - name: Collect news
+        if: inputs.mode != 'check-feeds'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PUSH_TRIGGER_SECRET: ${{ secrets.PUSH_TRIGGER_SECRET }}
+        run: python -m scraper.scraper
